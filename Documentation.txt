@@ -1,0 +1,212 @@
+Name: AKARSH V GOWDA
+Project Title: MP3 METADATA (TAG) EDITOR USING C
+Date: 30-12-2025
+
+1. PROJECT OVERVIEW
+
+This project is a command-line based MP3 Tag Editor developed using the C programming language.
+It allows the user to view and edit MP3 metadata such as Title, Artist, Album, Year, Genre, Comment, Composer, and Copyright.
+
+The project mainly focuses on file handling concepts, binary file processing, and modular programming in C.
+
+2. OBJECTIVES
+
+* To read metadata information from MP3 files
+* To modify specific ID3 tags of an MP3 file
+* To understand binary file handling in C
+* To implement a modular C project using header files
+
+3. PROJECT DIRECTORY STRUCTURE
+
+Files used in the project:
+
+main.c      -> Controls program execution using command-line arguments
+type.h      -> Contains enums and common data types
+view.c      -> Implements functions to view MP3 metadata
+view.h      -> Declarations for view module
+edit.c      -> Implements functions to edit MP3 metadata
+edit.h      -> Declarations for edit module
+song.mp3    -> Original MP3 file
+temp.mp3    -> Temporary file used during editing
+
+4. TYPES USED (type.h)
+
+Status Enumeration:
+
+* success
+* failure
+
+Operation Type Enumeration:
+
+* view
+* edit
+* help
+* unsupported
+
+5. PROGRAM FLOW (main.c)
+
+The program works based on command-line arguments.
+
+Supported operations:
+
+* View MP3 metadata
+* Edit MP3 metadata
+* Help
+
+Execution Flow:
+
+1. Program checks the number of command-line arguments.
+2. Determines operation type using Type_of_operation().
+3. Based on operation:
+
+   * View: Reads and displays MP3 metadata.
+   * Edit: Modifies selected MP3 tag.
+   * Help: Displays supported options.
+
+6. VIEW MODULE (view.c and view.h)
+
+Purpose:
+The view module is used to read and display MP3 metadata information.
+
+Structures Used:
+
+viewInfo:
+
+* file_name
+* file pointer
+
+Content:
+
+* tag_name
+* info
+
+Important Functions:
+
+read_validate():
+
+* Validates MP3 file format (.mp3)
+* Stores file name
+
+tag_matching():
+
+* Converts ID3 tag IDs to readable names
+  Example:
+  TIT2 -> Title
+  TALB -> Album
+  TPE1 -> Artist
+
+tag_reading():
+
+* Reads frame ID from MP3 file
+* Validates the tag
+
+find_size():
+
+* Calculates size of metadata frame
+
+info_reading():
+
+* Reads metadata information based on size
+
+view_file_info():
+
+* Opens MP3 file
+* Skips ID3 header
+* Reads and prints metadata fields
+
+7. EDIT MODULE (edit.c and edit.h)
+
+Purpose:
+The edit module modifies MP3 metadata safely using a temporary file.
+
+Important Functions:
+
+search_tag():
+
+* Maps user options to ID3 frame IDs
+  Example:
+  -a -> TPE1 (Artist)
+  -t -> TIT2 (Title)
+
+read_edit_validate():
+
+* Validates user option
+* Validates MP3 file format
+
+copy_header():
+
+* Copies ID3 header (first 10 bytes)
+
+tag_copy_search():
+
+* Searches for user-selected tag in MP3 file
+
+copy_user_size():
+
+* Writes new size of modified metadata
+
+find_size():
+
+* Reads original frame size
+
+copy_flag():
+
+* Copies frame flag bytes
+
+copy_user_data():
+
+* Writes new metadata information
+
+copy_size() and copy_data():
+
+* Copies remaining frame data
+
+edit_file_info():
+
+* Opens original MP3 and temp file
+* Copies header
+* Modifies selected tag
+* Copies remaining data
+* Writes modified content back to original MP3
+
+8. COMMAND LINE USAGE
+
+Backup original info:
+cp song.mp3 song_original.mp3
+
+View MP3 metadata:
+./a.out -v song.mp3
+
+Edit MP3 metadata:
+./a.out -e -a "New Artist" song.mp3
+
+Retain original artist info:
+cp song original.mp3 song.mp3
+
+Help:
+./a.out --help
+
+9. ADVANTAGES
+
+* Lightweight and fast
+* No external libraries required
+* Safe editing using temporary file
+* Good understanding of binary file handling
+
+10. LIMITATIONS
+
+* Supports limited ID3 tags
+* Command-line based interface
+* Works with specific ID3 versions only
+
+11. FUTURE ENHANCEMENTS
+
+* Support more ID3 tag versions
+* Add menu-driven interface
+* Batch processing of MP3 files
+* Improve error handling
+
+12. CONCLUSION
+
+This project demonstrates how MP3 metadata can be viewed and edited using C programming.
+It strengthens concepts of file handling, structures, pointers, and modular programming while providing a real-world application.
